@@ -1,8 +1,6 @@
-app.controller("TraduccionFrasesControlador", function ($scope) {
-    $scope.vistaActual = "";
-    $scope.menuDesplegado = false;
-
-    $scope.cambiarVista = (vista) => {
-        $scope.vistaActual = vista
-    }
-})
+app.controller("RutasTuristicasControlador", function ($scope) {
+  //   $scope.vistaActual = "";
+  //   $scope.cambiarVista = (vista) => {
+  //     $scope.vistaActual = vista;
+  //   };
+});
