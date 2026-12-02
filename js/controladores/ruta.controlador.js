@@ -2,6 +2,7 @@ app.controller(
   "RutaControlador",
   function ($scope, RutaServicio, InterconexionServicio) {
     $scope.ciudadSeleccionada = null;
+    $scope.agregando = false;
 
     $scope.rutas = [];
     $scope.formRuta = {};
@@ -26,6 +27,23 @@ app.controller(
       });
     };
 
+    $scope.desplegarForm = () => {
+      $scope.agregando = true;
+    };
+
+    $scope.guardarRuta = () => {
+      RutaServicio.guardar($scope.formRuta).then(() => {
+        $scope.inicializar($scope.ciudadSeleccionada.id);
+        $scope.formRuta = {};
+        $scope.agregando = false;
+      });
+    };
+
+    $scope.cancelar = () => {
+      $scope.formRuta = {};
+      $scope.agregando = false;
+    };
+
     //   $scope.editarIdioma = (idioma) => {
     //     $scope.formIdioma = angular.copy(idioma);
     //   };
@@ -40,21 +58,6 @@ app.controller(
     //         }
     //       });
     //     }
-    //   };
-
-    //   $scope.guardarIdioma = () => {
-    //     var idiomaGuardar = new Idioma($scope.formIdioma);
-
-    //     if ($scope.formIdioma.id) {
-    //       RutaServicio.modificar(idiomaGuardar).then(() => $scope.inicializar());
-    //     } else {
-    //       RutaServicio.agregar(idiomaGuardar).then(() => $scope.inicializar());
-    //     }
-    //     $scope.formIdioma = {};
-    //   };
-
-    //   $scope.cancelar = () => {
-    //     $scope.formIdioma = {};
     //   };
   },
 );
