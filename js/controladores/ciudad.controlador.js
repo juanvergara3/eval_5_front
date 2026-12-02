@@ -1,16 +1,20 @@
-app.controller("CiudadControlador", function ($scope, CiudadServicio) {
-  $scope.ciudades = [];
-  $scope.ciudadSeleccionada = null;
+app.controller(
+  "CiudadControlador",
+  function ($scope, CiudadServicio, InterconexionServicio) {
+    $scope.ciudades = [];
+    $scope.ciudadSeleccionada = null;
 
-  $scope.inicializar = () => {
-    CiudadServicio.listar().then((data) => {
-      $scope.ciudades = data.map((ciudadJson) => new Ciudad(ciudadJson));
-    });
-  };
+    $scope.inicializar = () => {
+      CiudadServicio.listar().then((data) => {
+        $scope.ciudades = data.map((ciudadJson) => new Ciudad(ciudadJson));
+      });
+    };
 
-  $scope.seleccionarCiudad = (ciudad) => {
-    $scope.ciudadSeleccionada = ciudad;
-  };
+    $scope.seleccionarCiudad = (ciudad) => {
+      $scope.ciudadSeleccionada = ciudad;
+      InterconexionServicio.set(ciudad);
+    };
 
-  $scope.inicializar();
-});
+    $scope.inicializar();
+  },
+);

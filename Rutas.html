@@ -19,17 +19,18 @@
     <!-- Modelos -->
     <script src="js/modelos/ciudad.js"></script>
     <script src="js/modelos/traduccion.js"></script>
-    <script src="js/modelos/idioma.js"></script>
+    <script src="js/modelos/ruta.js"></script>
 
     <!-- Servicios -->
     <script src="js/servicios/ciudad.servicio.js"></script>
-    <script src="js/servicios/idioma.servicio.js"></script>
+    <script src="js/servicios/ruta.servicio.js"></script>
     <script src="js/servicios/traduccion.servicio.js"></script>
+    <script src="js/servicios/interconexion.servicio.js"></script>
 
     <!-- Controlador -->
     <script src="js/controladores/app.controlador.js"></script>
     <script src="js/controladores/ciudad.controlador.js"></script>
-    <script src="js/controladores/idioma.controlador.js"></script>
+    <script src="js/controladores/ruta.controlador.js"></script>
 
     <title>Rutas turísticas</title>
   </head>
@@ -51,11 +52,15 @@
               1. Seleccione ciudad
             </div>
             <div class="card-body">
-              <div ng-repeat="ciudad in ciudades">
-                <div ng-click="seleccionarCiudad(ciudad)">
-                  <span class="fw-bold">{{ciudad.nombre}}</span>
-                  <p>{{ciudad.pais}}</p>
-                </div>
+              <div
+                ng-repeat="ciudad in ciudades"
+                ng-click="seleccionarCiudad(ciudad)"
+                role="button"
+                class="p-1 rounded"
+                ng-class="{'bg-primary':ciudadSeleccionada.id == ciudad.id, 'text-white':  ciudadSeleccionada.id == ciudad.id}"
+              >
+                <span class="fw-bold">{{ciudad.nombre}}</span>
+                <p>{{ciudad.pais}}</p>
               </div>
             </div>
           </div>
@@ -63,123 +68,64 @@
 
         <!-- columna derecha -->
         <div class="w-75">
-          <div ng-if="vistaActual=='frases'" ng-controller="FraseControlador">
-            <!-- CRUD de Traducciones de la Frase Elegida-->
-            <div class="col-lg-7">
-              <div
-                ng-if="!fraseSeleccionada"
-                class="alert alert-info text-center"
-              >
-                <i class="bi bi-arrow-left-circle me-2"></i> Selecciona una
-                frase del listado para gestionar las traducciones
-                correspondientes en diferentes idiomas.
-              </div>
-              <div ng-if="fraseSeleccionada" class="card shadow-sm">
-                <div class="card-header bg-secondary text-white">
-                  Traducciones para:
-                  <strong class="text-warning"
-                    >"{{fraseSeleccionada.texto}}"</strong
-                  >
-                </div>
-                <div class="card-body">
-                  <form
-                    ng-submit="guardarTraduccion()"
-                    class="bg-light p-3 rounded border mb-3"
-                  >
-                    <div class="row g-2">
-                      <div class="col-md-4">
-                        <select
-                          class="form-select"
-                          ng-model="formTraduccion.idIdioma"
-                          ng-options="idioma.id as idioma.nombre for idioma in idiomas"
-                          required
-                        ></select>
-                      </div>
-                      <div class="col-md-5">
-                        <input
-                          type="text"
-                          class="form-control"
-                          ng-model="formTraduccion.textoTraduccion"
-                          placeholder="Texto traducido..."
-                          required
-                        />
-                      </div>
-                      <div class="col-md-3">
-                        <button type="submit" class="btn btn-success w-100">
-                          Guardar
-                        </button>
-                      </div>
-                    </div>
-                  </form>
-                </div>
-
-                <table class="table table-sm table-bordered align-middle">
-                  <tr>
-                    <th>Idioma</th>
-                    <th>Traducción</th>
-                    <th class="text-center w-15">Acción</th>
-                  </tr>
-                  <tr ng-repeat="traduccion in traduccionesFrase">
-                    <td>{{ traduccion.idioma.nombre }}</td>
-                    <td>{{ traduccion.texto }}</td>
-                    <td>
-                      <button
-                        type="button"
-                        class="btn btn-sm btn-outline-warning py-0 me-1"
-                        ng-click="editarTraduccion(traduccion)"
-                      >
-                        <i class="bi bi-pencil"></i>
-                      </button>
-                      <button
-                        type="button"
-                        class="btn btn-sm btn-outline-danger py-0 me-1"
-                        ng-click="eliminarTraduccion(traduccion.idioma.id, traduccion.frase.id)"
-                      >
-                        <i class="bi bi-trash"></i>
-                      </button>
-                    </td>
-                  </tr>
-                </table>
-              </div>
-            </div>
-          </div>
-
-          <div ng-if="vistaActual=='idiomas'" ng-controller="IdiomaControlador">
-            <div
-              class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pb-2 mb-3 border-bottom"
-            >
-              <h2>Gestión de Idiomas</h2>
-            </div>
-            <!-- Formulario Idioma -->
-            <div class="col-md-4 mb-4">
+          <div ng-controller="RutaControlador">
+            <div class="mb-4">
               <div class="card shadow-sm">
                 <div class="card-header bg-primary text-white">
-                  {{ formIdioma.id ? 'Editando Idioma' : 'Nuevo Idioma' }}
+                  <p ng-if="!ciudadSeleccionada">2. Rutas</p>
+                  <div
+                    class="d-flex justify-content-between"
+                    ng-if="ciudadSeleccionada"
+                  >
+                    <p>2. Rutas en: {{ciudadSeleccionada.nombre}}</p>
+                    <button type="button" class="btn btn-light fw-bold">
+                      + Agregar ruta
+                    </button>
+                  </div>
                 </div>
                 <div class="card-body">
-                  <form ng-submit="guardarIdioma()">
-                    <div class="mb-3">
-                      <label class="form-label">Nombre del Idioma</label>
-                      <input
-                        type="text"
-                        class="form-control"
-                        ng-model="formIdioma.nombre"
-                        placeholder="Ej: Alemán"
-                        required
-                      />
-                    </div>
-                    <button type="submit" class="btn btn-success w-100">
-                      Guardar
-                    </button>
-                    <button
-                      type="button"
-                      class="btn btn-secondary w-100 mt-2"
-                      ng-if="formIdioma.id"
-                      ng-click="cancelar()"
-                    >
-                      Cancelar
-                    </button>
-                  </form>
+                  <div
+                    ng-if="!ciudadSeleccionada"
+                    class="alert alert-info text-center"
+                  >
+                    <i class="bi bi-arrow-left-circle me-2"></i> Selecciona una
+                    ciudad del listado para gestionar las rutas.
+                  </div>
+                  <div ng-if="ciudadSeleccionada" class="card shadow-sm">
+                    <table class="m-2">
+                      <thead>
+                        <tr>
+                          <th>ID</th>
+                          <th>Nombre de la ruta</th>
+                          <th>Tipo</th>
+                          <th class="text-end">Acciones</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr ng-repeat="ruta in rutas">
+                          <td><strong>{{ruta.id}}</strong></td>
+                          <td>{{ruta.nombre}}</td>
+                          <td>{{ruta.tipo}}</td>
+                          <td class="text-end">
+                            <button
+                              type="button"
+                              class="btn btn-sm btn-warning"
+                              ng-click="editarRuta(ruta)"
+                            >
+                              Editar
+                            </button>
+                            <button
+                              type="button"
+                              class="btn btn-sm btn-danger"
+                              ng-click="eliminarRuta(ruta.id)"
+                            >
+                              Eliminar
+                            </button>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
                 </div>
               </div>
             </div>
