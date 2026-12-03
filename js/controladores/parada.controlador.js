@@ -34,6 +34,7 @@ app.controller(
     };
 
     $scope.guardarParada = () => {
+      // se pone esto porque la API rechaza cualquier solicitud donde estos 2 valores tengan 4 dígitos o más
       if (
         $scope.formParada.longitud > 999 ||
         $scope.formParada.longitud < -999 ||
