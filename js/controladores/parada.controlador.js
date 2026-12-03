@@ -39,7 +39,7 @@ app.controller(
     $scope.guardarParada = () => {
       const parada = {
         id: 0,
-        orden: 0,
+        orden: $scope.formParada.orden,
         nombre: $scope.formParada.nombre,
         ruta: $scope.rutaSeleccionada,
         longitud: $scope.formParada.longitud,
