@@ -228,20 +228,12 @@
                         class="bg-light p-3 rounded border mb-3"
                       >
                         <div class="row g-2">
-                          <div class="col-md-3">
-                            <select
-                              class="form-select"
-                              ng-model="formRuta.tipo"
-                              ng-options="tipo as tipo.nombre for tipo in tipos"
-                              required
-                            ></select>
-                          </div>
-                          <div class="col-md-3">
+                          <div class="col-md-4">
                             <input
-                              type="text"
+                              type="number"
                               class="form-control"
-                              ng-model="formRuta.nombre"
-                              placeholder="Nombre de la ruta..."
+                              ng-model="formParada.orden"
+                              placeholder="Orden"
                               required
                             />
                           </div>
@@ -249,8 +241,44 @@
                             <input
                               type="text"
                               class="form-control"
-                              ng-model="formRuta.descripcion"
-                              placeholder="Descripcion de la ruta..."
+                              ng-model="formParada.nombre"
+                              placeholder="Nombre"
+                              required
+                            />
+                          </div>
+                          <div class="col-md-4">
+                            <input
+                              type="number"
+                              class="form-control"
+                              ng-model="formParada.latitud"
+                              placeholder="Latitud"
+                              required
+                            />
+                          </div>
+                          <div class="col-md-4">
+                            <input
+                              type="number"
+                              class="form-control"
+                              ng-model="formParada.longitud"
+                              placeholder="Longitud"
+                              required
+                            />
+                          </div>
+                          <div class="col-md-4">
+                            <input
+                              type="number"
+                              class="form-control"
+                              ng-model="formParada.tiempo"
+                              placeholder="Min."
+                              required
+                            />
+                          </div>
+                          <div class="col-md-4">
+                            <input
+                              type="text"
+                              class="form-control"
+                              ng-model="formParada.descripcion"
+                              placeholder="Descripcion corta"
                               required
                             />
                           </div>

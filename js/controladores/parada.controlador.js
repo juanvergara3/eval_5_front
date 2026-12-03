@@ -11,6 +11,7 @@ app.controller(
     InterconexionServicio.onRutaChange((ruta) => {
       $scope.$applyAsync(() => {
         $scope.rutaSeleccionada = ruta;
+        $scope.cancelar();
         if (ruta) {
           $scope.inicializar($scope.rutaSeleccionada.id);
         } else {
@@ -22,6 +23,7 @@ app.controller(
     InterconexionServicio.onCiudadChange((ciudad) => {
       $scope.paradas = [];
       $scope.rutaSeleccionada = null;
+      $scope.cancelar();
     });
 
     $scope.inicializar = (idParada) => {
@@ -41,7 +43,7 @@ app.controller(
         nombre: $scope.formParada.nombre,
         ruta: $scope.rutaSeleccionada,
         longitud: $scope.formParada.longitud,
-        latitud: $scope.formParada.latidud,
+        latitud: $scope.formParada.latitud,
         tiempo: $scope.formParada.tiempo,
         descripcion: $scope.formParada.descripcion,
       };
@@ -62,13 +64,13 @@ app.controller(
     //     $scope.formIdioma = angular.copy(idioma);
     //   };
 
-    $scope.eliminarRuta = (idRuta) => {
-      if (confirm("¿Deseas eliminar esta ruta?")) {
-        ParadaServicio.eliminar(idRuta).then((respuesta) => {
+    $scope.eliminarParada = (idParada) => {
+      if (confirm("¿Deseas eliminar esta parada?")) {
+        ParadaServicio.eliminar(idParada).then((respuesta) => {
           if (respuesta) {
             $scope.inicializar($scope.rutaSeleccionada.id);
           } else {
-            alert("No se puedo eliminar la ruta.");
+            alert("No se puedo eliminar la parada.");
           }
         });
       }
