@@ -34,6 +34,18 @@ app.controller(
     };
 
     $scope.guardarParada = () => {
+      if (
+        $scope.formParada.longitud > 999 ||
+        $scope.formParada.longitud < -999 ||
+        $scope.formParada.latitud > 999 ||
+        $scope.formParada.latitud < -999
+      ) {
+        alert(
+          "Los valores latitud y longitud no pueden tener más de 3 dígitos.",
+        );
+        return;
+      }
+
       const parada = {
         id: $scope.formParada.id || 0,
         orden: $scope.formParada.orden,
