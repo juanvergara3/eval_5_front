@@ -58,16 +58,16 @@ app.controller(
     //     $scope.formIdioma = angular.copy(idioma);
     //   };
 
-    //   $scope.eliminarIdioma = (idIdioma) => {
-    //     if (confirm("¿Deseas eliminar este idioma?")) {
-    //       RutaServicio.eliminar(idIdioma).then((respuesta) => {
-    //         if (respuesta) {
-    //           $scope.inicializar();
-    //         } else {
-    //           alert("No se puedo eliminar el idioma");
-    //         }
-    //       });
-    //     }
-    //   };
+    $scope.eliminarRuta = (idRuta) => {
+      if (confirm("¿Deseas eliminar esta ruta?")) {
+        RutaServicio.eliminar(idRuta).then((respuesta) => {
+          if (respuesta) {
+            $scope.inicializar($scope.ciudadSeleccionada.id);
+          } else {
+            alert("No se puedo eliminar la ruta.");
+          }
+        });
+      }
+    };
   },
 );
