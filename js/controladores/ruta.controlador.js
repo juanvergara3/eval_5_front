@@ -1,10 +1,11 @@
 app.controller(
   "RutaControlador",
-  function ($scope, RutaServicio, InterconexionServicio) {
+  function ($scope, RutaServicio, TipoServicio, InterconexionServicio) {
     $scope.ciudadSeleccionada = null;
     $scope.agregando = false;
 
     $scope.rutas = [];
+    $scope.tipos = [];
     $scope.formRuta = {};
 
     InterconexionServicio.onChange((ciudad) => {
@@ -20,10 +21,11 @@ app.controller(
 
     $scope.inicializar = (idCiudad) => {
       RutaServicio.listarPorCiudad(idCiudad).then((data) => {
-        // hacer esta cosa tan fea es necesario porque el backend, si para una ciudad hay una sola ruta, devuelve un objeto en lugar de una lista
-        // eso hace que hacer data.map de un error
-        const lista = Array.isArray(data) ? data : data ? [data] : [];
-        $scope.rutas = lista.map((rutaJson) => new Ruta(rutaJson));
+        $scope.rutas = data.map((rutaJson) => new Ruta(rutaJson));
+      });
+
+      TipoServicio.listar().then((data) => {
+        $scope.tipos = data.map((tipoJson) => new Tipo(tipoJson));
       });
     };
 
@@ -32,7 +34,15 @@ app.controller(
     };
 
     $scope.guardarRuta = () => {
-      RutaServicio.guardar($scope.formRuta).then(() => {
+      const ruta = {
+        id: 0,
+        nombre: $scope.formRuta.nombre,
+        ciudad: $scope.ciudadSeleccionada,
+        tipo: $scope.formRuta.tipo,
+        descripcion: $scope.formRuta.descripcion,
+      };
+
+      RutaServicio.agregar(ruta).then(() => {
         $scope.inicializar($scope.ciudadSeleccionada.id);
         $scope.formRuta = {};
         $scope.agregando = false;

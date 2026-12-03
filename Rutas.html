@@ -18,14 +18,14 @@
 
     <!-- Modelos -->
     <script src="js/modelos/ciudad.js"></script>
-    <script src="js/modelos/traduccion.js"></script>
     <script src="js/modelos/ruta.js"></script>
+    <script src="js/modelos/tipo.js"></script>
 
     <!-- Servicios -->
     <script src="js/servicios/ciudad.servicio.js"></script>
     <script src="js/servicios/ruta.servicio.js"></script>
-    <script src="js/servicios/traduccion.servicio.js"></script>
     <script src="js/servicios/interconexion.servicio.js"></script>
+    <script src="js/servicios/tipo.servicio.js"></script>
 
     <!-- Controlador -->
     <script src="js/controladores/app.controlador.js"></script>
@@ -99,28 +99,47 @@
                         class="bg-light p-3 rounded border mb-3"
                       >
                         <div class="row g-2">
-                          <div class="col-md-4">
+                          <div class="col-md-3">
                             <select
                               class="form-select"
-                              ng-model="formTraduccion.idIdioma"
-                              ng-options="idioma.id as idioma.nombre for idioma in idiomas"
+                              ng-model="formRuta.tipo"
+                              ng-options="tipo as tipo.nombre for tipo in tipos"
                               required
                             ></select>
                           </div>
-                          <div class="col-md-5">
+                          <div class="col-md-3">
                             <input
                               type="text"
                               class="form-control"
-                              ng-model="formTraduccion.textoTraduccion"
-                              placeholder="Texto traducido..."
+                              ng-model="formRuta.nombre"
+                              placeholder="Nombre de la ruta..."
                               required
                             />
                           </div>
-                          <div class="col-md-3">
-                            <button type="submit" class="btn btn-success w-100">
-                              Guardar
-                            </button>
+                          <div class="col-md-4">
+                            <input
+                              type="text"
+                              class="form-control"
+                              ng-model="formRuta.descripcion"
+                              placeholder="Descripcion de la ruta..."
+                              required
+                            />
                           </div>
+                        </div>
+                        <div
+                          class="row d-flex flex-row justify-content-center align-items-center g-2 mt-2"
+                        >
+                          <button type="submit" class="btn btn-success w-100">
+                            Guardar
+                          </button>
+
+                          <button
+                            type="button"
+                            class="btn btn-danger w-100"
+                            ng-click="cancelar()"
+                          >
+                            Cancelar
+                          </button>
                         </div>
                       </form>
                     </div>

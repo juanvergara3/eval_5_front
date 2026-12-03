@@ -2,12 +2,14 @@ app.service("RutaServicio", function ($http) {
   const URL = "http://localhost:8080/api/rutas/";
 
   this.listarPorCiudad = (idCiudad) => {
-    return $http.get(`${URL}${idCiudad}`).then((respuesta) => respuesta.data);
+    return $http
+      .get(`${URL}ciudad/${idCiudad}`)
+      .then((respuesta) => respuesta.data);
   };
 
-  // this.agregar = (idioma) => {
-  //   return $http.post(URL, idioma).then((respuesta) => respuesta.data);
-  // };
+  this.agregar = (ruta) => {
+    return $http.post(URL, ruta).then((respuesta) => respuesta.data);
+  };
 
   // this.modificar = (idioma) => {
   //   return $http.put(URL, idioma).then((respuesta) => respuesta.data);
