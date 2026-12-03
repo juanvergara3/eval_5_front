@@ -4,6 +4,7 @@ app.controller(
     $scope.ciudadSeleccionada = null;
     $scope.rutaSeleccionada = null;
     $scope.agregando = false;
+    $scope.editando = false;
 
     $scope.paradas = [];
     $scope.formParada = {};
@@ -32,13 +33,9 @@ app.controller(
       });
     };
 
-    $scope.desplegarForm = () => {
-      $scope.agregando = true;
-    };
-
     $scope.guardarParada = () => {
       const parada = {
-        id: 0,
+        id: $scope.formParada.id || 0,
         orden: $scope.formParada.orden,
         nombre: $scope.formParada.nombre,
         ruta: $scope.rutaSeleccionada,
@@ -48,21 +45,48 @@ app.controller(
         descripcion: $scope.formParada.descripcion,
       };
 
-      ParadaServicio.agregar(parada).then(() => {
-        $scope.inicializar($scope.rutaSeleccionada.id);
-        $scope.formParada = {};
-        $scope.agregando = false;
-      });
+      if ($scope.agregando && !$scope.editando) {
+        ParadaServicio.agregar(parada).then(() => {
+          $scope.inicializar($scope.rutaSeleccionada.id);
+        });
+      } else if ($scope.editando && !$scope.agregando) {
+        ParadaServicio.modificar(parada).then(() => {
+          $scope.inicializar($scope.rutaSeleccionada.id);
+        });
+      } else {
+        alert("No puede agregar y editar una parada al mismo tiempo.");
+      }
+
+      $scope.formParada = {};
+      $scope.agregando = false;
+      $scope.editando = false;
+    };
+
+    $scope.agregar = () => {
+      $scope.formParada = {};
+      $scope.agregando = true;
+      $scope.editando = false;
     };
 
     $scope.cancelar = () => {
       $scope.formParada = {};
       $scope.agregando = false;
+      $scope.editando = false;
     };
 
-    //   $scope.editarIdioma = (idioma) => {
-    //     $scope.formIdioma = angular.copy(idioma);
-    //   };
+    $scope.editarParada = (parada) => {
+      $scope.editando = true;
+      $scope.agregando = false;
+      $scope.formParada = {
+        id: parada.id,
+        orden: parada.orden,
+        nombre: parada.nombre,
+        latitud: parada.latitud,
+        longitud: parada.longitud,
+        tiempo: parada.tiempo,
+        descripcion: parada.descripcion,
+      };
+    };
 
     $scope.eliminarParada = (idParada) => {
       if (confirm("¿Deseas eliminar esta parada?")) {

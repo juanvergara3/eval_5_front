@@ -4,6 +4,7 @@ app.controller(
     $scope.ciudadSeleccionada = null;
     $scope.rutaSeleccionada = null;
     $scope.agregando = false;
+    $scope.editando = false;
 
     $scope.rutas = [];
     $scope.tipos = [];
@@ -37,34 +38,54 @@ app.controller(
       });
     };
 
-    $scope.desplegarForm = () => {
-      $scope.agregando = true;
-    };
-
     $scope.guardarRuta = () => {
       const ruta = {
-        id: 0,
+        id: $scope.formRuta.id || 0,
         nombre: $scope.formRuta.nombre,
         ciudad: $scope.ciudadSeleccionada,
         tipo: $scope.formRuta.tipo,
         descripcion: $scope.formRuta.descripcion,
       };
 
-      RutaServicio.agregar(ruta).then(() => {
-        $scope.inicializar($scope.ciudadSeleccionada.id);
-        $scope.formRuta = {};
-        $scope.agregando = false;
-      });
+      if ($scope.agregando && !$scope.editando) {
+        RutaServicio.agregar(ruta).then(() => {
+          $scope.inicializar($scope.ciudadSeleccionada.id);
+        });
+      } else if ($scope.editando && !$scope.agregando) {
+        RutaServicio.modificar(ruta).then(() => {
+          $scope.inicializar($scope.ciudadSeleccionada.id);
+        });
+      } else {
+        alert("No puede agregar y editar una ruta al mismo tiempo.");
+      }
+
+      $scope.formRuta = {};
+      $scope.agregando = false;
+      $scope.editando = false;
+    };
+
+    $scope.agregar = () => {
+      $scope.formRuta = {};
+      $scope.agregando = true;
+      $scope.editando = false;
     };
 
     $scope.cancelar = () => {
       $scope.formRuta = {};
       $scope.agregando = false;
+      $scope.editando = false;
     };
 
-    //   $scope.editarIdioma = (idioma) => {
-    //     $scope.formIdioma = angular.copy(idioma);
-    //   };
+    $scope.editarRuta = (ruta) => {
+      $scope.editando = true;
+      $scope.agregando = false;
+      $scope.formRuta = {
+        id: ruta.id,
+        tipo: ruta.tipo,
+        nombre: ruta.nombre,
+        descripcion: ruta.descripcion,
+      };
+    };
 
     $scope.eliminarRuta = (idRuta) => {
       if (confirm("¿Deseas eliminar esta ruta?")) {

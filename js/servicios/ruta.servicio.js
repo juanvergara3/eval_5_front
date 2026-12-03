@@ -11,9 +11,9 @@ app.service("RutaServicio", function ($http) {
     return $http.post(URL, ruta).then((respuesta) => respuesta.data);
   };
 
-  // this.modificar = (idioma) => {
-  //   return $http.put(URL, idioma).then((respuesta) => respuesta.data);
-  // };
+  this.modificar = (ruta) => {
+    return $http.put(URL, ruta).then((respuesta) => respuesta.data);
+  };
 
   this.eliminar = (id) => {
     return $http.delete(URL + id).then((respuesta) => respuesta.data);

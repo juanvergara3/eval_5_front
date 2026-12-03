@@ -59,7 +59,7 @@
                 ng-repeat="ciudad in ciudades"
                 ng-click="seleccionarCiudad(ciudad)"
                 role="button"
-                class="p-1 rounded"
+                class="px-1 rounded"
                 ng-class="{'bg-primary':ciudadSeleccionada.id == ciudad.id, 'text-white':  ciudadSeleccionada.id == ciudad.id}"
               >
                 <span class="fw-bold">{{ciudad.nombre}}</span>
@@ -85,7 +85,7 @@
                     <button
                       type="button"
                       class="btn btn-light fw-bold"
-                      ng-click="desplegarForm()"
+                      ng-click="agregar()"
                     >
                       + Agregar ruta
                     </button>
@@ -94,58 +94,59 @@
                 <div class="card-body">
                   <div
                     class="card-body"
-                    ng-if="ciudadSeleccionada && agregando"
+                    ng-if="ciudadSeleccionada && (agregando || editando)"
                   >
-                    <div class="card-body">
-                      <form
-                        ng-submit="guardarRuta()"
-                        class="bg-light p-3 rounded border mb-3"
+                    <form
+                      ng-submit="guardarRuta()"
+                      class="bg-light p-3 rounded border mb-3"
+                    >
+                      <h6 class="mb-3">
+                        {{ editando ? 'Editar ruta' : 'Nueva ruta' }}
+                      </h6>
+                      <div class="row g-2">
+                        <div class="col-md-3">
+                          <select
+                            class="form-select"
+                            ng-model="formRuta.tipo"
+                            ng-options="tipo as tipo.nombre for tipo in tipos track by tipo.id"
+                            required
+                          ></select>
+                        </div>
+                        <div class="col-md-3">
+                          <input
+                            type="text"
+                            class="form-control"
+                            ng-model="formRuta.nombre"
+                            placeholder="Nombre de la ruta..."
+                            required
+                          />
+                        </div>
+                        <div class="col-md-4">
+                          <input
+                            type="text"
+                            class="form-control"
+                            ng-model="formRuta.descripcion"
+                            placeholder="Descripcion de la ruta..."
+                            required
+                          />
+                        </div>
+                      </div>
+                      <div
+                        class="row d-flex flex-row justify-content-center align-items-center g-2 mt-2"
                       >
-                        <div class="row g-2">
-                          <div class="col-md-3">
-                            <select
-                              class="form-select"
-                              ng-model="formRuta.tipo"
-                              ng-options="tipo as tipo.nombre for tipo in tipos"
-                              required
-                            ></select>
-                          </div>
-                          <div class="col-md-3">
-                            <input
-                              type="text"
-                              class="form-control"
-                              ng-model="formRuta.nombre"
-                              placeholder="Nombre de la ruta..."
-                              required
-                            />
-                          </div>
-                          <div class="col-md-4">
-                            <input
-                              type="text"
-                              class="form-control"
-                              ng-model="formRuta.descripcion"
-                              placeholder="Descripcion de la ruta..."
-                              required
-                            />
-                          </div>
-                        </div>
-                        <div
-                          class="row d-flex flex-row justify-content-center align-items-center g-2 mt-2"
-                        >
-                          <button type="submit" class="btn btn-success w-100">
-                            Guardar
-                          </button>
+                        <button type="submit" class="btn btn-success w-100">
+                          Guardar
+                        </button>
 
-                          <button
-                            type="button"
-                            class="btn btn-danger w-100"
-                            ng-click="cancelar()"
-                          >
-                            Cancelar
-                          </button>
-                        </div>
-                      </form>
-                    </div>
+                        <button
+                          type="button"
+                          class="btn btn-danger w-100"
+                          ng-click="cancelar()"
+                        >
+                          Cancelar
+                        </button>
+                      </div>
+                    </form>
                   </div>
 
                   <div
@@ -179,14 +180,14 @@
                             <button
                               type="button"
                               class="btn btn-sm btn-warning"
-                              ng-click="editarRuta(ruta)"
+                              ng-click="$event.stopPropagation(); editarRuta(ruta)"
                             >
                               Editar
                             </button>
                             <button
                               type="button"
                               class="btn btn-sm btn-danger"
-                              ng-click="eliminarRuta(ruta.id)"
+                              ng-click="$event.stopPropagation(); eliminarRuta(ruta.id)"
                             >
                               Eliminar
                             </button>
@@ -214,92 +215,96 @@
                     <button
                       type="button"
                       class="btn btn-light fw-bold"
-                      ng-click="desplegarForm()"
+                      ng-click="agregar()"
                     >
                       + Agregar parada
                     </button>
                   </div>
                 </div>
                 <div class="card-body">
-                  <div class="card-body" ng-if="rutaSeleccionada && agregando">
-                    <div class="card-body">
-                      <form
-                        ng-submit="guardarParada()"
-                        class="bg-light p-3 rounded border mb-3"
+                  <div
+                    class="card-body"
+                    ng-if="rutaSeleccionada && (agregando || editando)"
+                  >
+                    <form
+                      ng-submit="guardarParada()"
+                      class="bg-light p-3 rounded border mb-3"
+                    >
+                      <h6 class="mb-3">
+                        {{ editando ? 'Editar parada' : 'Nueva parada' }}
+                      </h6>
+                      <div class="row g-2">
+                        <div class="col-md-4">
+                          <input
+                            type="number"
+                            class="form-control"
+                            ng-model="formParada.orden"
+                            placeholder="Orden"
+                            required
+                          />
+                        </div>
+                        <div class="col-md-4">
+                          <input
+                            type="text"
+                            class="form-control"
+                            ng-model="formParada.nombre"
+                            placeholder="Nombre"
+                            required
+                          />
+                        </div>
+                        <div class="col-md-4">
+                          <input
+                            type="number"
+                            class="form-control"
+                            ng-model="formParada.latitud"
+                            placeholder="Latitud"
+                            required
+                          />
+                        </div>
+                        <div class="col-md-4">
+                          <input
+                            type="number"
+                            class="form-control"
+                            ng-model="formParada.longitud"
+                            placeholder="Longitud"
+                            required
+                          />
+                        </div>
+                        <div class="col-md-4">
+                          <input
+                            type="number"
+                            class="form-control"
+                            ng-model="formParada.tiempo"
+                            placeholder="Min."
+                            required
+                          />
+                        </div>
+                        <div class="col-md-4">
+                          <input
+                            type="text"
+                            class="form-control"
+                            ng-model="formParada.descripcion"
+                            placeholder="Descripcion corta"
+                            required
+                          />
+                        </div>
+                      </div>
+                      <div
+                        class="row d-flex flex-row justify-content-center align-items-center g-2 mt-2"
                       >
-                        <div class="row g-2">
-                          <div class="col-md-4">
-                            <input
-                              type="number"
-                              class="form-control"
-                              ng-model="formParada.orden"
-                              placeholder="Orden"
-                              required
-                            />
-                          </div>
-                          <div class="col-md-4">
-                            <input
-                              type="text"
-                              class="form-control"
-                              ng-model="formParada.nombre"
-                              placeholder="Nombre"
-                              required
-                            />
-                          </div>
-                          <div class="col-md-4">
-                            <input
-                              type="number"
-                              class="form-control"
-                              ng-model="formParada.latitud"
-                              placeholder="Latitud"
-                              required
-                            />
-                          </div>
-                          <div class="col-md-4">
-                            <input
-                              type="number"
-                              class="form-control"
-                              ng-model="formParada.longitud"
-                              placeholder="Longitud"
-                              required
-                            />
-                          </div>
-                          <div class="col-md-4">
-                            <input
-                              type="number"
-                              class="form-control"
-                              ng-model="formParada.tiempo"
-                              placeholder="Min."
-                              required
-                            />
-                          </div>
-                          <div class="col-md-4">
-                            <input
-                              type="text"
-                              class="form-control"
-                              ng-model="formParada.descripcion"
-                              placeholder="Descripcion corta"
-                              required
-                            />
-                          </div>
-                        </div>
-                        <div
-                          class="row d-flex flex-row justify-content-center align-items-center g-2 mt-2"
-                        >
-                          <button type="submit" class="btn btn-success w-100">
-                            Guardar
-                          </button>
+                        <button type="submit" class="btn btn-success w-100">
+                          Guardar
+                        </button>
 
-                          <button
-                            type="button"
-                            class="btn btn-danger w-100"
-                            ng-click="cancelar()"
-                          >
-                            Cancelar
-                          </button>
-                        </div>
-                      </form>
-                    </div>
+                        <button
+                          type="button"
+                          class="btn btn-danger w-100"
+                          ng-click="cancelar()"
+                        >
+                          Cancelar
+                        </button>
+                      </div>
+                    </form>
                   </div>
 
                   <div
