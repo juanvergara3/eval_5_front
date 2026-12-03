@@ -2,15 +2,18 @@ app.controller(
   "RutaControlador",
   function ($scope, RutaServicio, TipoServicio, InterconexionServicio) {
     $scope.ciudadSeleccionada = null;
+    $scope.rutaSeleccionada = null;
     $scope.agregando = false;
 
     $scope.rutas = [];
     $scope.tipos = [];
     $scope.formRuta = {};
 
-    InterconexionServicio.onChange((ciudad) => {
+    InterconexionServicio.onCiudadChange((ciudad) => {
       $scope.$applyAsync(() => {
         $scope.ciudadSeleccionada = ciudad;
+        $scope.rutaSeleccionada = null;
+        InterconexionServicio.setRuta(null);
         if (ciudad) {
           $scope.inicializar($scope.ciudadSeleccionada.id);
         } else {
@@ -18,6 +21,11 @@ app.controller(
         }
       });
     });
+
+    $scope.seleccionarRuta = (ruta) => {
+      $scope.rutaSeleccionada = ruta;
+      InterconexionServicio.setRuta(ruta);
+    };
 
     $scope.inicializar = (idCiudad) => {
       RutaServicio.listarPorCiudad(idCiudad).then((data) => {

@@ -12,7 +12,7 @@ app.controller(
 
     $scope.seleccionarCiudad = (ciudad) => {
       $scope.ciudadSeleccionada = ciudad;
-      InterconexionServicio.set(ciudad);
+      InterconexionServicio.setCiudad(ciudad);
     };
 
     $scope.inicializar();
